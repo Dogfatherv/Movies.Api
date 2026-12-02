@@ -59,7 +59,7 @@ namespace Movies.Api.Services
                     Genre = m.Genre,
                     ReleaseYear = m.ReleaseYear,
                     Rating = m.Rating,
-                    DurationMinutes = (int)m.DurationMinutes,
+                    
                     CreatedAt = m.CreatedAt
                 })
                 .ToListAsync();
@@ -106,12 +106,12 @@ namespace Movies.Api.Services
             var movie = await _context.Movies.FindAsync(id);
             if (movie == null) return false;
 
-            movie.Title = dto.Title;
-            movie.Description = dto.Description;
-            movie.Genre = dto.Genre;
-            movie.ReleaseYear = (int)dto.ReleaseYear;
-            movie.Rating = (int)dto.Rating;
-            movie.DurationMinutes = dto.DurationMinutes;
+            movie.Title = dto.Title ?? movie.Title;
+            movie.Description = dto.Description ?? movie.Description;
+            movie.Genre = dto.Genre ?? movie.Genre;
+            movie.ReleaseYear = (int)(dto.ReleaseYear ?? movie.ReleaseYear);
+            movie.Rating = (int)(dto.Rating ?? movie.Rating);
+            movie.DurationMinutes = dto.DurationMinutes ?? movie.DurationMinutes;
 
             await _context.SaveChangesAsync();
             return true;
@@ -137,7 +137,7 @@ namespace Movies.Api.Services
                 Genre = movie.Genre,
                 ReleaseYear = movie.ReleaseYear,
                 Rating = movie.Rating,
-                DurationMinutes = (int)movie.DurationMinutes,
+                
                 CreatedAt = movie.CreatedAt
             };
         }
